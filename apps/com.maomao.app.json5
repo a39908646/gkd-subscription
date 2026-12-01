@@ -1,0 +1,24 @@
+// 猫猫影视 - 应用规则
+// 包名: com.maomao.app
+// 验证版本: 1.0.0 (versionCode 1)
+{
+  id: 'com.maomao.app',
+  name: '猫猫影视',
+  groups: [
+    {
+      key: 0,
+      name: '功能类-首页公告关闭',
+      rules: [
+        {
+          key: 0,
+          // 公告按钮是 WebView 之外的普通 View, desc 没有快速查询索引
+          // (快照里该节点 idQf/textQf 均为 null), 不能开 fastQuery
+          matches: '[desc="我知道了"][clickable=true]',
+          action: 'click',
+          actionCd: 1000,
+          // 本地脱敏回归快照: fixtures/1796119560224.json
+        },
+      ],
+    },
+  ],
+}

@@ -3,7 +3,7 @@
 {
   id: 1,
   name: 'GKD 自用订阅',
-  version: 2,
+  version: 3,
   author: '',
   supportUri: 'https://github.com/a39908646/gkd-subscription',
   categories: [],
@@ -45,6 +45,24 @@
               actionDelay: 500,
               actionCd: 1500,
               matches: '[text="做任务解锁刮卡"][clickable=true]',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.maomao.app',
+      name: '猫猫影视',
+      groups: [
+        {
+          key: 0,
+          name: '功能类-首页公告关闭',
+          rules: [
+            {
+              key: 0,
+              matches: '[desc="我知道了"][clickable=true]',
+              action: 'click',
+              actionCd: 1000,
             },
           ],
         },

@@ -7,7 +7,8 @@
 ```
 gkd-subscription/
 ├── apps/                       # 规则源文件（手改这里）
-│   └── com.jingdong.app.mall.json5
+│   ├── com.jingdong.app.mall.json5
+│   └── com.maomao.app.json5
 ├── gkd.json5                   # 自动生成，请勿手改
 ├── build.js                    # 合并 apps/*.json5 → gkd.json5
 ├── subscription-version.js     # GKD Int32 版本号校验与递增
@@ -61,7 +62,7 @@ git push
 
 ## 回归校验
 
-`npm run check` 用 `@gkd-kit/selector` 解析选择器并在四份脱敏快照上执行：三条规则共 12 项正反例。它检查 `matches` 的 AND、`anyMatches` 的 OR、排除选择器、Activity 条件及目标节点 ID；分组上的公共属性会被规则继承。每条规则至少要有一个通过的正例，失败退出码为 1。
+`npm run check` 用 `@gkd-kit/selector` 解析选择器并在五份脱敏快照上执行：四条规则共 15 项正反例。它检查 `matches` 的 AND、`anyMatches` 的 OR、排除选择器、Activity 条件及目标节点 ID；分组上的公共属性会被规则继承。每条规则至少要有一个通过的正例，失败退出码为 1。
 
 `idQf` / `textQf` 用来模拟快速查询的索引限制，因此误给 WebView 刮卡按钮开启 `fastQuery` 会导致回归失败。测试还覆盖拼错 `b1u`、部分条件命中、排除条件、损坏快照等错误。
 
@@ -107,6 +108,12 @@ https://raw.githubusercontent.com/a39908646/gkd-subscription/main/gkd.json5
 | 天天领豆-刮卡入口 | `[text="立即刮卡"][clickable=true]` | 可刮卡 | `click` | 1500 / 3000 |
 | 天天领豆-刮卡入口 | `[text="做任务解锁刮卡"][clickable=true]` | 无卡待解锁 | `click` | 500 / 1500 |
 
+### 猫猫影视（`com.maomao.app`）
+
+| 组 | 规则 | 触发条件 | 动作 | 延迟/冷却 |
+|---|---|---|---|---|
+| 首页公告关闭 | `[desc="我知道了"][clickable=true]` | 打开 App 弹出公告 | `click` | — / 1000 |
+
 ## 写规则时踩过的坑（备忘）
 
 **选择器**
@@ -115,6 +122,7 @@ https://raw.githubusercontent.com/a39908646/gkd-subscription/main/gkd.json5
 - 选择器从右往左匹配：`A > B` 是先找 `B` 再校验父节点。所以「先找稳定锚点、再向上/向侧边找目标」通常更快也更稳。
 - `matches: [a, b]` 是 **AND**（全部要命中）；要 OR 用 `anyMatches: [a, b]`，或者拆成两条规则。
 - 想点父容器：`@[clickable=true] >n [vid="x"]` —— `@` 指定目标节点，`>n` 表示任意层祖先。
+- 只写了 `desc`（内容描述）的选择器天然没有快速查询索引，必须保持 `fastQuery` 关闭；`desc` 常用于 ImageView / View 的说明文字，`text` 才是 TextView 的可见文字。
 
 **性能**
 

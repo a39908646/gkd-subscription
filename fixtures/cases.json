@@ -63,6 +63,22 @@
       "snapshot": "1796096115692.json",
       "matched": true,
       "nodeId": 128
+    },
+    {
+      "rule": "com.maomao.app/0/0",
+      "snapshot": "1796119560224.json",
+      "matched": true,
+      "nodeId": 11
+    },
+    {
+      "rule": "com.jingdong.app.mall/0/0",
+      "snapshot": "1796119560224.json",
+      "matched": false
+    },
+    {
+      "rule": "com.maomao.app/0/0",
+      "snapshot": "1796092260473.json",
+      "matched": false
     }
   ]
 }
