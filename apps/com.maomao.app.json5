@@ -14,8 +14,13 @@
           // 公告按钮是 WebView 之外的普通 View, desc 没有快速查询索引
           // (快照里该节点 idQf/textQf 均为 null), 不能开 fastQuery
           matches: '[desc="我知道了"][clickable=true]',
-          action: 'click',
-          actionCd: 1000,
+          // 不能用 'click': 该 View 会响应 ACTION_CLICK 关掉弹窗, 却回报 false,
+          // GKD 于是再补一次坐标点击; 此时弹窗已在消失, 第二下会点到弹窗底下的作品并跳详情页。
+          action: 'clickNode',
+          actionCd: 2000,
+          // 兜底: 弹窗未消失时不要连续点击
+          actionMaximum: 1,
+          resetMatch: 'match',
           // 本地脱敏回归快照: fixtures/1796119560224.json
         },
       ],

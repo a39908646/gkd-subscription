@@ -112,7 +112,7 @@ https://raw.githubusercontent.com/a39908646/gkd-subscription/main/gkd.json5
 
 | 组 | 规则 | 触发条件 | 动作 | 延迟/冷却 |
 |---|---|---|---|---|
-| 首页公告关闭 | `[desc="我知道了"][clickable=true]` | 打开 App 弹出公告 | `click` | — / 1000 |
+| 首页公告关闭 | `[desc="我知道了"][clickable=true]` | 打开 App 弹出公告 | `clickNode` | — / 2000 |
 
 ## 写规则时踩过的坑（备忘）
 
@@ -134,6 +134,7 @@ https://raw.githubusercontent.com/a39908646/gkd-subscription/main/gkd.json5
 
 - `actionMaximum` 不写 = 不限次数；要限次才写。
 - `action` 默认 `click`：节点 `clickable=true` 时走 `clickNode`，否则（或不被接收时）降级 `clickCenter` 点坐标中心。
+- **`click` 可能一下点出两次**：源码是「`clickNode` 后若 `result.result` 为 false，就再 `clickCenter` 补一次坐标点击」。自定义 View 常见的坑：ACTION_CLICK 已经生效（弹窗关了），但 `performAction` 返回 false，于是补的那一下落到了刚暴露出来的下层内容上（如弹窗一关就跳到详情页）。弹窗 / 浮层类按钮优先写 `action: 'clickNode'`，彻底不碰坐标。
 - `clickable=true` **不代表有 `OnClickListener`**。有些 View 设成 clickable 只是为了吃掉触摸，`clickNode` 会「成功但无反应」→ 配合 `actionCd` 就变成无限点击。
 - `action: 'back'` 一定要配 `actionMaximum: 1` + `resetMatch: 'match'`，否则浮层不消失时会连续返回，一路退到桌面。
 - `resetMatch` 默认 `'activity'`：按返回、页面跳转都会重置计数。想「元素消失再出现才重置」得显式写 `'match'`。

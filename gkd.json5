@@ -3,7 +3,7 @@
 {
   id: 1,
   name: 'GKD 自用订阅',
-  version: 3,
+  version: 4,
   author: '',
   supportUri: 'https://github.com/a39908646/gkd-subscription',
   categories: [],
@@ -61,8 +61,10 @@
             {
               key: 0,
               matches: '[desc="我知道了"][clickable=true]',
-              action: 'click',
-              actionCd: 1000,
+              action: 'clickNode',
+              actionCd: 2000,
+              actionMaximum: 1,
+              resetMatch: 'match',
             },
           ],
         },
