@@ -4,6 +4,7 @@ const path = require('node:path');
 const os = require('node:os');
 const JSON5 = require('json5');
 const { unzipSync } = require('fflate');
+const { assertVersion } = require('./subscription-version');
 const ROOT = __dirname;
 const asArray = (v) => v == null ? [] : Array.isArray(v) ? v : [v];
 let enginePromise;
@@ -138,6 +139,9 @@ async function loadRemoteSnapshot(url) {
 }
 
 async function main() {
+  const subscription = JSON5.parse(fs.readFileSync(path.join(ROOT, 'gkd.json5'), 'utf8'));
+  assertVersion(subscription.version);
+  console.log(`✓ 订阅版本号 ${subscription.version} 在 GKD Int 范围内`);
   const remote = process.argv.includes('--remote');
   const { Selector } = await engine();
   const apps = fs.readdirSync(path.join(ROOT, 'apps')).filter((f) => f.endsWith('.json5')).sort()

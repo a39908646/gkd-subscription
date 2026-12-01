@@ -10,6 +10,7 @@ gkd-subscription/
 │   └── com.jingdong.app.mall.json5
 ├── gkd.json5                   # 自动生成，请勿手改
 ├── build.js                    # 合并 apps/*.json5 → gkd.json5
+├── subscription-version.js     # GKD Int32 版本号校验与递增
 ├── check.js                    # 官方选择器引擎执行静态回归
 ├── fixtures/                   # 脱敏快照及正反例清单
 ├── test/check.test.js           # 校验器自身的测试
@@ -51,10 +52,10 @@ git push
 ```
   ✓ com.jingdong.app.mall.json5        京东  组 2 / 规则 3
 
-生成 gkd.json5  OK  version=20261201204116  apps=1
+生成 gkd.json5  OK  version=1  apps=1
 ```
 
-`version` 默认取当前时间戳（`yyyyMMddHHmmss`），并至少比上次生成的版本加一，保证同一秒重复构建也递增。
+`version` 使用从 1 开始的递增整数，每次构建加一。GKD 的此字段是 32 位有符号整数，本项目只生成 `1..2147483647`；不能使用 14 位日期时间戳。旧版无效时间戳会在首次构建时迁移为 1，达到上界时停止构建。构建脚本、提交前检查和 CI 都会验证版本号范围。
 
 依赖通过 `npm ci` 按 lockfile 安装；构建和本地回归不需要联网，不再临时调用 `npx`。
 

@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const JSON5 = require('json5');
+const { assertVersion, nextVersion } = require('./subscription-version');
 
 const root = __dirname;
 const appsDir = path.join(root, 'apps');
@@ -31,15 +32,10 @@ for (const f of files) {
 }
 
 // ---- 生成订阅 ----
-const d = new Date();
-const p = (n, w = 2) => String(n).padStart(w, '0');
-const timestamp = Number(
-  `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`
-);
 const previousFile = path.join(root, 'gkd.json5');
 const previousVersion = fs.existsSync(previousFile)
   ? JSON5.parse(fs.readFileSync(previousFile, 'utf8')).version : 0;
-const version = Math.max(timestamp, previousVersion + 1);
+const version = nextVersion(previousVersion);
 
 const sub = {
   id: 1,
@@ -59,6 +55,7 @@ const out =
   '\n';
 
 const target = path.join(root, 'gkd.json5');
+assertVersion(JSON5.parse(out).version); // 写入前校验 GKD Int 范围
 fs.writeFileSync(target, out, 'utf8');
-JSON5.parse(fs.readFileSync(target, 'utf8')); // 回读校验
+assertVersion(JSON5.parse(fs.readFileSync(target, 'utf8')).version); // 回读校验
 console.log(`\n生成 gkd.json5  OK  version=${version}  apps=${apps.length}`);
