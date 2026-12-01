@@ -1,0 +1,48 @@
+// 京东 - 应用规则
+// 包名: com.jingdong.app.mall
+// 验证版本: 16.2.0 (versionCode 103046)
+{
+  id: 'com.jingdong.app.mall',
+  name: '京东',
+  groups: [
+    {
+      key: 0,
+      name: '功能类-浮层完成提示返回',
+      rules: [
+        {
+          key: 0,
+          fastQuery: true,
+          action: 'back',
+          actionCd: 2000,
+          // 必须保留: action=back 若无限执行, 浮层未消失时会连续返回, 一路退到桌面
+          actionMaximum: 1,
+          resetMatch: 'match',
+          matches: '[vid="b1u"][text="点击立即返回"]',
+          // 本地脱敏回归快照: fixtures/1796092260473.json、1796094473884.json
+        },
+      ],
+    },
+    {
+      key: 1,
+      name: '功能类-天天领豆-刮卡入口',
+      rules: [
+        {
+          key: 0,
+          activityIds: 'com.jd.lib.babel.view.activity.BabelActivity',
+          actionDelay: 1500,
+          actionCd: 3000,
+          matches: '[text="立即刮卡"][clickable=true]',
+          // 本地脱敏回归快照: fixtures/1796095647085.json
+        },
+        {
+          key: 1,
+          activityIds: 'com.jd.lib.babel.view.activity.BabelActivity',
+          actionDelay: 500,
+          actionCd: 1500,
+          matches: '[text="做任务解锁刮卡"][clickable=true]',
+          // 本地脱敏回归快照: fixtures/1796096115692.json
+        },
+      ],
+    },
+  ],
+}

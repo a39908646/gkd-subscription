@@ -1,0 +1,54 @@
+// 由 build.js 自动生成，请勿手改
+// 修改规则请改 apps/ 下的文件，然后运行: node build.js
+{
+  id: 1,
+  name: 'GKD 自用订阅',
+  version: 20261201213605,
+  author: '',
+  supportUri: 'https://github.com/a39908646/gkd-subscription',
+  categories: [],
+  globalGroups: [],
+  apps: [
+    {
+      id: 'com.jingdong.app.mall',
+      name: '京东',
+      groups: [
+        {
+          key: 0,
+          name: '功能类-浮层完成提示返回',
+          rules: [
+            {
+              key: 0,
+              fastQuery: true,
+              action: 'back',
+              actionCd: 2000,
+              actionMaximum: 1,
+              resetMatch: 'match',
+              matches: '[vid="b1u"][text="点击立即返回"]',
+            },
+          ],
+        },
+        {
+          key: 1,
+          name: '功能类-天天领豆-刮卡入口',
+          rules: [
+            {
+              key: 0,
+              activityIds: 'com.jd.lib.babel.view.activity.BabelActivity',
+              actionDelay: 1500,
+              actionCd: 3000,
+              matches: '[text="立即刮卡"][clickable=true]',
+            },
+            {
+              key: 1,
+              activityIds: 'com.jd.lib.babel.view.activity.BabelActivity',
+              actionDelay: 500,
+              actionCd: 1500,
+              matches: '[text="做任务解锁刮卡"][clickable=true]',
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}
