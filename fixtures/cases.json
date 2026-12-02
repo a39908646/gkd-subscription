@@ -17,6 +17,11 @@
       "matched": false
     },
     {
+      "rule": "com.jingdong.app.mall/1/2",
+      "snapshot": "1796092260473.json",
+      "matched": false
+    },
+    {
       "rule": "com.jingdong.app.mall/0/0",
       "snapshot": "1796094473884.json",
       "matched": true,
@@ -33,6 +38,11 @@
       "matched": false
     },
     {
+      "rule": "com.jingdong.app.mall/1/2",
+      "snapshot": "1796094473884.json",
+      "matched": false
+    },
+    {
       "rule": "com.jingdong.app.mall/0/0",
       "snapshot": "1796095647085.json",
       "matched": false
@@ -49,6 +59,11 @@
       "matched": false
     },
     {
+      "rule": "com.jingdong.app.mall/1/2",
+      "snapshot": "1796095647085.json",
+      "matched": false
+    },
+    {
       "rule": "com.jingdong.app.mall/0/0",
       "snapshot": "1796096115692.json",
       "matched": false
@@ -63,6 +78,11 @@
       "snapshot": "1796096115692.json",
       "matched": true,
       "nodeId": 128
+    },
+    {
+      "rule": "com.jingdong.app.mall/1/2",
+      "snapshot": "1796096115692.json",
+      "matched": false
     },
     {
       "rule": "com.maomao.app/0/0",
@@ -78,6 +98,32 @@
     {
       "rule": "com.maomao.app/0/0",
       "snapshot": "1796092260473.json",
+      "matched": false
+    },
+    {
+      "rule": "com.jingdong.app.mall/0/0",
+      "snapshot": "1796180681939.json",
+      "matched": false
+    },
+    {
+      "rule": "com.jingdong.app.mall/1/0",
+      "snapshot": "1796180681939.json",
+      "matched": false
+    },
+    {
+      "rule": "com.jingdong.app.mall/1/1",
+      "snapshot": "1796180681939.json",
+      "matched": false
+    },
+    {
+      "rule": "com.jingdong.app.mall/1/2",
+      "snapshot": "1796180681939.json",
+      "matched": true,
+      "nodeId": 61
+    },
+    {
+      "rule": "com.maomao.app/0/0",
+      "snapshot": "1796180681939.json",
       "matched": false
     }
   ]

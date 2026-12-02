@@ -51,7 +51,7 @@ git push
 输出示例：
 
 ```
-  ✓ com.jingdong.app.mall.json5        京东  组 2 / 规则 3
+  ✓ com.jingdong.app.mall.json5        京东  组 2 / 规则 4
 
 生成 gkd.json5  OK  version=1  apps=1
 ```
@@ -62,11 +62,11 @@ git push
 
 ## 回归校验
 
-`npm run check` 用 `@gkd-kit/selector` 解析选择器并在五份脱敏快照上执行：四条规则共 15 项正反例。它检查 `matches` 的 AND、`anyMatches` 的 OR、排除选择器、Activity 条件及目标节点 ID；分组上的公共属性会被规则继承。每条规则至少要有一个通过的正例，失败退出码为 1。
+`npm run check` 用 `@gkd-kit/selector` 解析选择器并在六份脱敏快照上执行：五条规则共 24 项正反例。它检查 `matches` 的 AND、`anyMatches` 的 OR、排除选择器、Activity 条件及目标节点 ID；分组上的公共属性会被规则继承。每条规则至少要有一个通过的正例，失败退出码为 1。
 
 `idQf` / `textQf` 用来模拟快速查询的索引限制，因此误给 WebView 刮卡按钮开启 `fastQuery` 会导致回归失败。测试还覆盖拼错 `b1u`、部分条件命中、排除条件、损坏快照等错误。
 
-原来的四个数字是本地快照时间戳，不能直接当作公开短号。已从规则中移除这些无效分享链接，改用 `fixtures/` 离线验证。快照脱敏范围和限制见 [fixtures/README.md](fixtures/README.md)。
+快照文件名里的数字是本地快照时间戳，不能直接当作公开短号。已从规则中移除这些无效分享链接，改用 `fixtures/` 离线验证。快照脱敏范围和限制见 [fixtures/README.md](fixtures/README.md)。
 
 后续规则若有真正公开的 GKD 分享链接，可填 `snapshotUrls`，再额外运行：
 
@@ -106,7 +106,8 @@ https://raw.githubusercontent.com/a39908646/gkd-subscription/main/gkd.json5
 |---|---|---|---|---|
 | 浮层完成提示返回 | `[vid="b1u"][text="点击立即返回"]` | 视频浮层播放完成 | `back` | — / 2000 |
 | 天天领豆-刮卡入口 | `[text="立即刮卡"][clickable=true]` | 可刮卡 | `click` | 1500 / 3000 |
-| 天天领豆-刮卡入口 | `[text="做任务解锁刮卡"][clickable=true]` | 无卡待解锁 | `click` | 500 / 1500 |
+| 天天领豆-刮卡入口 | `[text="做任务解锁刮卡"][clickable=true]` | 无卡待解锁（旧版页面，TextView + text） | `click` | 500 / 1500 |
+| 天天领豆-刮卡入口 | `[desc="做任务解锁刮卡"][clickable=true]` | 无卡待解锁（16.2.0 新版页面，Button + desc） | `click` | 500 / 1500 |
 
 ### 猫猫影视（`com.maomao.app`）
 
@@ -123,6 +124,7 @@ https://raw.githubusercontent.com/a39908646/gkd-subscription/main/gkd.json5
 - `matches: [a, b]` 是 **AND**（全部要命中）；要 OR 用 `anyMatches: [a, b]`，或者拆成两条规则。
 - 想点父容器：`@[clickable=true] >n [vid="x"]` —— `@` 指定目标节点，`>n` 表示任意层祖先。
 - 只写了 `desc`（内容描述）的选择器天然没有快速查询索引，必须保持 `fastQuery` 关闭；`desc` 常用于 ImageView / View 的说明文字，`text` 才是 TextView 的可见文字。
+- **`text` 和 `desc` 不互通**：`[text="x"]` 不会回退去查 `contentDescription`，反之亦然。京东这类 babel 页面会把同一个按钮在版本之间从 `TextView + text` 换成 `Button + desc`（属性面板里 `text` 空、`desc` 有值、`name` 变成 `android.widget.Button`），旧规则就静默失效。改文案类规则时先看属性面板里字符串到底在哪个字段。
 
 **性能**
 

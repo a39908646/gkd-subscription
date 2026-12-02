@@ -40,7 +40,16 @@
           actionDelay: 500,
           actionCd: 1500,
           matches: '[text="做任务解锁刮卡"][clickable=true]',
+          // 旧版页面: 文案在 text 上 (TextView)
           // 本地脱敏回归快照: fixtures/1796096115692.json
+        },
+        {
+          key: 2,
+          activityIds: 'com.jd.lib.babel.view.activity.BabelActivity',
+          actionDelay: 500,
+          actionCd: 1500,
+          // 新版页面(16.2.0 实测): 文案搬到了 contentDescription, 节点变成 Button, text 为空
+          matches: '[desc="做任务解锁刮卡"][clickable=true]',
         },
       ],
     },
