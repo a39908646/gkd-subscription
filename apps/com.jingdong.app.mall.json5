@@ -12,6 +12,9 @@
         {
           key: 0,
           fastQuery: true,
+          // 视频沉浸页/浮层页几乎不发无障碍事件, 事件节点只有倒计时之类的小节点,
+          // 默认从事件节点向下匹配会永远碰不到这个 TextView（审查工具能查到却匹配失败）
+          matchRoot: true,
           action: 'back',
           actionCd: 2000,
           // 必须保留: action=back 若无限执行, 浮层未消失时会连续返回, 一路退到桌面
