@@ -3,7 +3,7 @@
 {
   id: 1,
   name: 'GKD 自用订阅',
-  version: 6,
+  version: 7,
   author: '',
   supportUri: 'https://github.com/a39908646/gkd-subscription',
   categories: [],

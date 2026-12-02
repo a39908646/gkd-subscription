@@ -62,7 +62,7 @@ git push
 
 ## 回归校验
 
-`npm run check` 用 `@gkd-kit/selector` 解析选择器并在八份脱敏快照上执行：六条规则共 36 项正反例。它检查 `matches` 的 AND、`anyMatches` 的 OR、排除选择器、Activity 条件及目标节点 ID；分组上的公共属性会被规则继承。每条规则至少要有一个通过的正例，失败退出码为 1。
+`npm run check` 用 `@gkd-kit/selector` 解析选择器并在九份脱敏快照上执行：六条规则共 42 项正反例。它检查 `matches` 的 AND、`anyMatches` 的 OR、排除选择器、Activity 条件及目标节点 ID；分组上的公共属性会被规则继承。每条规则至少要有一个通过的正例，失败退出码为 1。
 
 `idQf` / `textQf` 用来模拟快速查询的索引限制，因此误给 WebView 刮卡按钮开启 `fastQuery` 会导致回归失败。测试还覆盖拼错 `b1u`、部分条件命中、排除条件、损坏快照等错误。
 
@@ -141,6 +141,7 @@ https://raw.githubusercontent.com/a39908646/gkd-subscription/main/gkd.json5
 - **`click` 可能一下点出两次**：源码是「`clickNode` 后若 `result.result` 为 false，就再 `clickCenter` 补一次坐标点击」。自定义 View 常见的坑：ACTION_CLICK 已经生效（弹窗关了），但 `performAction` 返回 false，于是补的那一下落到了刚暴露出来的下层内容上（如弹窗一关就跳到详情页）。弹窗 / 浮层类按钮优先写 `action: 'clickNode'`，彻底不碰坐标。
 - `clickable=true` **不代表有 `OnClickListener`**。有些 View 设成 clickable 只是为了吃掉触摸，`clickNode` 会「成功但无反应」→ 配合 `actionCd` 就变成无限点击。
 - `action: 'back'` 一定要配 `actionMaximum: 1` + `resetMatch: 'match'`，否则浮层不消失时会连续返回，一路退到桌面。
+- `actionMaximum: 1` + `resetMatch: 'match'` 的计数只在「规则不再匹配」时清零。若目标浮层跟着换页一直存在，GKD 可能一次都没看到「不匹配」的中间态，计数就卡在 1 —— 表现为**第一个页面能触发，换个页面就不动了**。区分办法：杀掉 App 重开，第一次仍能触发就是计数没重置；仅 v 号变化导致全部页面都不触发则先怀疑订阅没更新。临时把 `resetMatch` 改 `'activity'` 可验证这个猜想，但正式规则要改回 `'match'`（否则每个 activity 都能再退一次，一路退到桌面）。
 - `resetMatch` 默认 `'activity'`：按返回、页面跳转都会重置计数。想「元素消失再出现才重置」得显式写 `'match'`。
 - 浮层只是「变可见」而不发无障碍事件时，规则不会被唤醒 → 加 `forcedTime`。
 - 事件节点不含目标节点时（例如屏幕上只有倒计时在变）→ 加 `matchRoot: true`。
