@@ -51,7 +51,7 @@ git push
 输出示例：
 
 ```
-  ✓ com.jingdong.app.mall.json5        京东  组 2 / 规则 4
+  ✓ com.jingdong.app.mall.json5        京东  组 2 / 规则 5
 
 生成 gkd.json5  OK  version=1  apps=1
 ```
@@ -62,7 +62,7 @@ git push
 
 ## 回归校验
 
-`npm run check` 用 `@gkd-kit/selector` 解析选择器并在六份脱敏快照上执行：五条规则共 24 项正反例。它检查 `matches` 的 AND、`anyMatches` 的 OR、排除选择器、Activity 条件及目标节点 ID；分组上的公共属性会被规则继承。每条规则至少要有一个通过的正例，失败退出码为 1。
+`npm run check` 用 `@gkd-kit/selector` 解析选择器并在八份脱敏快照上执行：六条规则共 36 项正反例。它检查 `matches` 的 AND、`anyMatches` 的 OR、排除选择器、Activity 条件及目标节点 ID；分组上的公共属性会被规则继承。每条规则至少要有一个通过的正例，失败退出码为 1。
 
 `idQf` / `textQf` 用来模拟快速查询的索引限制，因此误给 WebView 刮卡按钮开启 `fastQuery` 会导致回归失败。测试还覆盖拼错 `b1u`、部分条件命中、排除条件、损坏快照等错误。
 
@@ -104,8 +104,9 @@ https://raw.githubusercontent.com/a39908646/gkd-subscription/main/gkd.json5
 
 | 组 | 规则 | 触发条件 | 动作 | 延迟/冷却 |
 |---|---|---|---|---|
-| 浮层完成提示返回 | `[vid="b1u"][text="点击立即返回"]` | 视频浮层播放完成 | `back` | — / 2000 |
-| 天天领豆-刮卡入口 | `[text="立即刮卡"][clickable=true]` | 可刮卡 | `click` | 1500 / 3000 |
+| 浮层完成提示返回 | `[text="点击立即返回"]` | 视频浮层播放完成 | `back` | — / 2000 |
+| 天天领豆-刮卡入口 | `[text="立即刮卡"][clickable=true]` | 可刮卡（旧版页面） | `click` | 1500 / 3000 |
+| 天天领豆-刮卡入口 | `[desc="立即刮卡"][clickable=true]` | 可刮卡（16.2.0 新版页面，Button + desc） | `click` | 1500 / 3000 |
 | 天天领豆-刮卡入口 | `[text="做任务解锁刮卡"][clickable=true]` | 无卡待解锁（旧版页面，TextView + text） | `click` | 500 / 1500 |
 | 天天领豆-刮卡入口 | `[desc="做任务解锁刮卡"][clickable=true]` | 无卡待解锁（16.2.0 新版页面，Button + desc） | `click` | 500 / 1500 |
 
@@ -120,6 +121,7 @@ https://raw.githubusercontent.com/a39908646/gkd-subscription/main/gkd.json5
 **选择器**
 
 - `vid` 里 `1`（数字一）和 `i` 常长得一样（如 `b1u` vs `biu`）。**从属性面板复制，别手打，也别看截图猜**。
+- **`vid` 会被京东改**：浮层那个「点击立即返回」徽标从 `b1u` 改成了 `task_sub_text`，文字没变。凡是文字稳定、id 易变的节点，优先只写 `[text="..."]`；只有 id 才是鉴别特征时才夹 id。
 - 选择器从右往左匹配：`A > B` 是先找 `B` 再校验父节点。所以「先找稳定锚点、再向上/向侧边找目标」通常更快也更稳。
 - `matches: [a, b]` 是 **AND**（全部要命中）；要 OR 用 `anyMatches: [a, b]`，或者拆成两条规则。
 - 想点父容器：`@[clickable=true] >n [vid="x"]` —— `@` 指定目标节点，`>n` 表示任意层祖先。

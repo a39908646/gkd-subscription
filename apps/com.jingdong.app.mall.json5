@@ -17,8 +17,10 @@
           // 必须保留: action=back 若无限执行, 浮层未消失时会连续返回, 一路退到桌面
           actionMaximum: 1,
           resetMatch: 'match',
-          matches: '[vid="b1u"][text="点击立即返回"]',
-          // 本地脱敏回归快照: fixtures/1796092260473.json、1796094473884.json
+          // 京东把该徽标的资源 id 从 b1u 改成了 task_sub_text（16.2.0 实浏），
+          // 而文字未变。只用 text 可以同时命中两版布局；按钮本身 clickable=false，不影响 back 动作。
+          matches: '[text="点击立即返回"]',
+          // 本地脱敏回归快照: fixtures/1796092260473.json、1796094473884.json、1796186947481.json
         },
       ],
     },
@@ -50,6 +52,15 @@
           actionCd: 1500,
           // 新版页面(16.2.0 实测): 文案搬到了 contentDescription, 节点变成 Button, text 为空
           matches: '[desc="做任务解锁刮卡"][clickable=true]',
+        },
+        {
+          key: 3,
+          activityIds: 'com.jd.lib.babel.view.activity.BabelActivity',
+          actionDelay: 1500,
+          actionCd: 3000,
+          // 同上, 可刮卡状态的新版页面: Button + desc
+          matches: '[desc="立即刮卡"][clickable=true]',
+          // 本地脱敏回归快照: fixtures/1796186744045.json
         },
       ],
     },
