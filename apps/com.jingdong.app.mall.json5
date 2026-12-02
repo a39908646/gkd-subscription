@@ -17,15 +17,18 @@
           matchRoot: true,
           // 这个浮层会随每个任务反复出现, 所以不能用 actionMaximum 限次（只能生效一次）；
           // 也不用 back: back 未被消费时会每 2s 退一次、一路退到桌面。
-          // 改点浮层自己的可点击容器（= App 的「立即返回」）：节点消失即停,
-          // 最坏重复点一次也只是再返回一次, 不会退页面。
-          action: 'clickNode',
+          // 徽标外层容器 clickable=true 但 **没有 OnClickListener**（只是吃掉触摸）:
+          // clickNode 发 ACTION_CLICK 会返回 false 且页面不动; 真人手指点却能返回。
+          // 所以只能用 clickCenter 发真实触摸坐标（徽标文字中心）。
+          action: 'clickCenter',
           actionCd: 2000,
-          // 锚点用文字（资源 id 从 b1u 改成 task_sub_text, 文字未变）,
-          // @ 把不点击的 TextView 换成它的可点击祖先（徽标容器）
-          matches: '@[clickable=true] >n [text="点击立即返回"]',
-          // 本地脱敏回归快照: fixtures/1796092260473.json(#472)、1796094473884.json(#633)、
-          //                        1796186947481.json(#538)、1796187286117.json(#158)
+          // 锚点用文字（资源 id 从 b1u 改成 task_sub_text, 文字未变）;
+          // 直接点这段文字的中心: 它 100% 落在徽标的可交互区里,
+          // 点容器中心可能落在徽标图上半部（不确定是否在触摸区内）。
+          matches: '[text="点击立即返回"]',
+          // 旧写法（已废弃）: [vid="b1u"][text=...] / @[clickable=true] >n [text=...] + clickNode
+          // 本地脱敏回归快照: fixtures/1796092260473.json(#479)、1796094473884.json(#640)、
+          //                        1796186947481.json(#545)、1796187286117.json(#165)
         },
       ],
     },

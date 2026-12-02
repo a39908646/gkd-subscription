@@ -104,7 +104,7 @@ https://raw.githubusercontent.com/a39908646/gkd-subscription/main/gkd.json5
 
 | 组 | 规则 | 触发条件 | 动作 | 延迟/冷却 |
 |---|---|---|---|---|
-| 浮层完成提示返回 | `@[clickable=true] >n [text="点击立即返回"]` | 视频浮层播放完成（每个任务都会出现一次） | `clickNode`（点徽标容器） | — / 2000 |
+| 浮层完成提示返回 | `[text="点击立即返回"]` | 视频浮层播放完成（每个任务都会出现一次） | `clickCenter`（真实触摸，见下方坑） | — / 2000 |
 | 天天领豆-刮卡入口 | `[text="立即刮卡"][clickable=true]` | 可刮卡（旧版页面） | `click` | 1500 / 3000 |
 | 天天领豆-刮卡入口 | `[desc="立即刮卡"][clickable=true]` | 可刮卡（16.2.0 新版页面，Button + desc） | `click` | 1500 / 3000 |
 | 天天领豆-刮卡入口 | `[text="做任务解锁刮卡"][clickable=true]` | 无卡待解锁（旧版页面，TextView + text） | `click` | 500 / 1500 |
@@ -140,6 +140,7 @@ https://raw.githubusercontent.com/a39908646/gkd-subscription/main/gkd.json5
 - `action` 默认 `click`：节点 `clickable=true` 时走 `clickNode`，否则（或不被接收时）降级 `clickCenter` 点坐标中心。
 - **`click` 可能一下点出两次**：源码是「`clickNode` 后若 `result.result` 为 false，就再 `clickCenter` 补一次坐标点击」。自定义 View 常见的坑：ACTION_CLICK 已经生效（弹窗关了），但 `performAction` 返回 false，于是补的那一下落到了刚暴露出来的下层内容上（如弹窗一关就跳到详情页）。弹窗 / 浮层类按钮优先写 `action: 'clickNode'`，彻底不碰坐标。
 - `clickable=true` **不代表有 `OnClickListener`**。有些 View 设成 clickable 只是为了吃掉触摸，`clickNode` 会「成功但无反应」→ 配合 `actionCd` 就变成无限点击。
+- **`clickable=true` 也可能是假的**：京东任务徽标外层容器 `clickable=true`，但**没有 `OnClickListener`**（只是吃掉触摸）。`clickNode` 发 `ACTION_CLICK` 时返回 `false` 且页面不动，而**真人手指点却能返回** —— GKD 的 `clickNode` 失败后不会自动降级，于是「提示语疯狂弹、页面毫无反应」。这种触摸型 View 只能用 `clickCenter` 发真实坐标；点哪段文字/哪个节点由选择器决定，**靶心选文字本身**（容器中心可能落在图形上半部、不在触摸热区）。
 - `action: 'back'` 如果非用不可，就一定配 `actionMaximum: 1` + `resetMatch: 'match'`，否则浮层不消失时会连续返回，一路退到桌面。但**如果这个浮层会随多个任务反复出现，`actionMaximum` 就只能生效一次**——此时不要用 `back`，改成 `clickNode` 点浮层自己的可点击容器（`@[clickable=true] >n [text="..."]`），靠 `actionCd` 限速：节点消失即停，重复点一次也只是再返回一次，不会退页面。
 - `actionMaximum: 1` + `resetMatch: 'match'` 的计数只在「规则不再匹配」时清零。若目标浮层跟着换页一直存在，GKD 可能一次都没看到「不匹配」的中间态，计数就卡在 1 —— 表现为**第一个页面能触发，换个页面就不动了**。区分办法：杀掉 App 重开，第一次仍能触发就是计数没重置；仅 v 号变化导致全部页面都不触发则先怀疑订阅没更新。临时把 `resetMatch` 改 `'activity'` 可验证这个猜想，但正式规则要改回 `'match'`（否则每个 activity 都能再退一次，一路退到桌面）。
 - `resetMatch` 默认 `'activity'`：按返回、页面跳转都会重置计数。想「元素消失再出现才重置」得显式写 `'match'`。
