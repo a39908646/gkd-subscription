@@ -51,7 +51,7 @@ git push
 输出示例：
 
 ```
-  ✓ com.jingdong.app.mall.json5        京东  组 2 / 规则 5
+  ✓ com.jingdong.app.mall.json5        京东  组 3 / 规则 5
 
 生成 gkd.json5  OK  version=1  apps=1
 ```
@@ -104,11 +104,11 @@ https://raw.githubusercontent.com/a39908646/gkd-subscription/main/gkd.json5
 
 | 组 | 规则 | 触发条件 | 动作 | 延迟/冷却 |
 |---|---|---|---|---|
-| 浮层完成提示返回 | `[text="点击立即返回"]` | 视频浮层播放完成（每个任务都会出现一次） | `clickCenter`（真实触摸，见下方坑） | — / 2000 |
-| 天天领豆-刮卡入口 | `[text="立即刮卡"][clickable=true]` | 可刮卡（旧版页面） | `click` | 1500 / 3000 |
-| 天天领豆-刮卡入口 | `[desc="立即刮卡"][clickable=true]` | 可刮卡（16.2.0 新版页面，Button + desc） | `click` | 1500 / 3000 |
-| 天天领豆-刮卡入口 | `[text="做任务解锁刮卡"][clickable=true]` | 无卡待解锁（旧版页面，TextView + text） | `click` | 500 / 1500 |
-| 天天领豆-刮卡入口 | `[desc="做任务解锁刮卡"][clickable=true]` | 无卡待解锁（16.2.0 新版页面，Button + desc） | `click` | 500 / 1500 |
+| 浮层完成提示返回 | `[text="点击立即返回"]` | 视频浮层播放完成（每个任务都会出现一次） | `clickCenter`（真实触摸，见下方坑） | — / 1500 |
+| 天天领豆-立即刮卡 | `[text="立即刮卡"][clickable=true]` | 可刮卡（旧版页面） | `click` | 1000 / 1500 |
+| 天天领豆-立即刮卡 | `[desc="立即刮卡"][clickable=true]` | 可刮卡（16.2.0 新版页面，Button + desc） | `click` | 1000 / 1500 |
+| 天天领豆-做任务解锁刮卡 | `[text="做任务解锁刮卡"][clickable=true]` | 无卡待解锁（旧版页面，TextView + text） | `click` | 1000 / 1500 |
+| 天天领豆-做任务解锁刮卡 | `[desc="做任务解锁刮卡"][clickable=true]` | 无卡待解锁（16.2.0 新版页面，Button + desc） | `click` | 1000 / 1500 |
 
 ### 猫猫影视（`com.maomao.app`）
 

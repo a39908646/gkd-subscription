@@ -2,12 +2,12 @@
 // 包名: com.jingdong.app.mall
 // 验证版本: 16.2.0 (versionCode 103046)
 {
-  id: 'com.jingdong.app.mall',
-  name: '京东',
+  id: "com.jingdong.app.mall",
+  name: "京东",
   groups: [
     {
       key: 0,
-      name: '功能类-浮层完成提示返回',
+      name: "功能类-浮层完成提示返回",
       rules: [
         {
           key: 0,
@@ -20,8 +20,8 @@
           // 徽标外层容器 clickable=true 但 **没有 OnClickListener**（只是吃掉触摸）:
           // clickNode 发 ACTION_CLICK 会返回 false 且页面不动; 真人手指点却能返回。
           // 所以只能用 clickCenter 发真实触摸坐标（徽标文字中心）。
-          action: 'clickCenter',
-          actionCd: 2000,
+          action: "clickCenter",
+          actionCd: 1500,
           // 锚点用文字（资源 id 从 b1u 改成 task_sub_text, 文字未变）;
           // 直接点这段文字的中心: 它 100% 落在徽标的可交互区里,
           // 点容器中心可能落在徽标图上半部（不确定是否在触摸区内）。
@@ -32,43 +32,52 @@
         },
       ],
     },
+    // 「立即刮卡」和「做任务解锁刮卡」是两种不同行为, 拆成两个组各自开关。
+    // 每组里的 text / desc 两条只是同一功能的新旧页面写法, 不算不同功能, 留在一起。
     {
       key: 1,
-      name: '功能类-天天领豆-刮卡入口',
+      name: "功能类-天天领豆-立即刮卡",
       rules: [
         {
           key: 0,
-          activityIds: 'com.jd.lib.babel.view.activity.BabelActivity',
-          actionDelay: 1500,
-          actionCd: 3000,
+          activityIds: "com.jd.lib.babel.view.activity.BabelActivity",
+          actionDelay: 1000,
+          actionCd: 1500,
           matches: '[text="立即刮卡"][clickable=true]',
+          // 旧版页面: 文案在 text 上 (TextView)
           // 本地脱敏回归快照: fixtures/1796095647085.json
         },
         {
           key: 1,
-          activityIds: 'com.jd.lib.babel.view.activity.BabelActivity',
-          actionDelay: 500,
+          activityIds: "com.jd.lib.babel.view.activity.BabelActivity",
+          actionDelay: 1000,
+          actionCd: 1500,
+          // 新版页面(16.2.0 实测): 文案搬到了 contentDescription, 节点变成 Button, text 为空
+          matches: '[desc="立即刮卡"][clickable=true]',
+          // 本地脱敏回归快照: fixtures/1796186744045.json
+        },
+      ],
+    },
+    {
+      key: 2,
+      name: "功能类-天天领豆-做任务解锁刮卡",
+      rules: [
+        {
+          key: 0,
+          activityIds: "com.jd.lib.babel.view.activity.BabelActivity",
+          actionDelay: 1000,
           actionCd: 1500,
           matches: '[text="做任务解锁刮卡"][clickable=true]',
           // 旧版页面: 文案在 text 上 (TextView)
           // 本地脱敏回归快照: fixtures/1796096115692.json
         },
         {
-          key: 2,
-          activityIds: 'com.jd.lib.babel.view.activity.BabelActivity',
-          actionDelay: 500,
+          key: 1,
+          activityIds: "com.jd.lib.babel.view.activity.BabelActivity",
+          actionDelay: 1000,
           actionCd: 1500,
-          // 新版页面(16.2.0 实测): 文案搬到了 contentDescription, 节点变成 Button, text 为空
+          // 新版页面(16.2.0 实测): Button + desc
           matches: '[desc="做任务解锁刮卡"][clickable=true]',
-        },
-        {
-          key: 3,
-          activityIds: 'com.jd.lib.babel.view.activity.BabelActivity',
-          actionDelay: 1500,
-          actionCd: 3000,
-          // 同上, 可刮卡状态的新版页面: Button + desc
-          matches: '[desc="立即刮卡"][clickable=true]',
-          // 本地脱敏回归快照: fixtures/1796186744045.json
         },
       ],
     },
