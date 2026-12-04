@@ -41,6 +41,12 @@
         {
           key: 0,
           activityIds: "com.jd.lib.babel.view.activity.BabelActivity",
+          // 这个页面里有一个每秒跳动的倒计时("今日助力任务 13:57:28 后结束"),
+          // 无障碍事件绝大多数由那个倒计时 TextView 发出, 而它和刮卡按钮是兄弟分支,
+          // 默认从事件节点向下匹配就永远碰不到按钮 → 只有偶发的大范围事件才会命中,
+          // 表现就是"时有时无"。必须 matchRoot 从根节点查。
+          // (事件节点: fixtures/1796349754663.json 里的 #68/#69/#70, 与 #60 同父 #19)
+          matchRoot: true,
           actionDelay: 1000,
           actionCd: 1500,
           matches: '[text="立即刮卡"][clickable=true]',
@@ -50,11 +56,14 @@
         {
           key: 1,
           activityIds: "com.jd.lib.babel.view.activity.BabelActivity",
+          // 同上: 必须 matchRoot, 否则被倒计时事件挡住
+          matchRoot: true,
           actionDelay: 1000,
           actionCd: 1500,
           // 新版页面(16.2.0 实测): 文案搬到了 contentDescription, 节点变成 Button, text 为空
           matches: '[desc="立即刮卡"][clickable=true]',
           // 本地脱敏回归快照: fixtures/1796186744045.json
+          //                  fixtures/1796349754663.json (#60, 倒计时同页)
         },
       ],
     },

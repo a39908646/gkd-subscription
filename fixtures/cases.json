@@ -218,6 +218,37 @@
       "rule": "com.maomao.app/0/0",
       "snapshot": "1796187286117.json",
       "matched": false
+    },
+    {
+      "rule": "com.jingdong.app.mall/0/0",
+      "snapshot": "1796349754663.json",
+      "matched": false
+    },
+    {
+      "rule": "com.jingdong.app.mall/1/0",
+      "snapshot": "1796349754663.json",
+      "matched": false
+    },
+    {
+      "rule": "com.jingdong.app.mall/1/1",
+      "snapshot": "1796349754663.json",
+      "matched": true,
+      "nodeId": 60
+    },
+    {
+      "rule": "com.jingdong.app.mall/2/0",
+      "snapshot": "1796349754663.json",
+      "matched": false
+    },
+    {
+      "rule": "com.jingdong.app.mall/2/1",
+      "snapshot": "1796349754663.json",
+      "matched": false
+    },
+    {
+      "rule": "com.maomao.app/0/0",
+      "snapshot": "1796349754663.json",
+      "matched": false
     }
   ]
 }
