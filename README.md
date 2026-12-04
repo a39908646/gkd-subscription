@@ -110,7 +110,7 @@ https://raw.githubusercontent.com/a39908646/gkd-subscription/main/gkd.json5
 | 天天领豆-做任务解锁刮卡 | `[text="做任务解锁刮卡"][clickable=true]` | 无卡待解锁（旧版页面，TextView + text） | `click` | 1000 / 1500 |
 | 天天领豆-做任务解锁刮卡 | `[desc="做任务解锁刮卡"][clickable=true]` | 无卡待解锁（16.2.0 新版页面，Button + desc） | `click` | 1000 / 1500 |
 
-「天天领豆-立即刮卡」两条规则都带 `matchRoot: true`：该页有一个每秒跳动的倒计时，无障碍事件绝大多数由倒计时发出，而它和刮卡按钮是兄弟分支（见 `fixtures/1796349754663.json` 的 `#68/#69/#70` 与 `#60`），默认从事件节点向下匹配就会「时有时无」。
+「天天领豆」两个组共四条规则都带 `matchRoot: true`：该页有一个每秒跳动的倒计时，无障碍事件绝大多数由倒计时发出，而它和刮卡按钮是兄弟分支（见 `fixtures/1796349754663.json` 的 `#68/#69/#70` 与 `#60`），默认从事件节点向下匹配就会「时有时无」。
 
 ### 猫猫影视（`com.maomao.app`）
 

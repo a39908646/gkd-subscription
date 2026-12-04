@@ -3,7 +3,7 @@
 {
   id: 1,
   name: 'GKD 自用订阅',
-  version: 14,
+  version: 15,
   author: '',
   supportUri: 'https://github.com/a39908646/gkd-subscription',
   categories: [],
@@ -56,6 +56,7 @@
             {
               key: 0,
               activityIds: 'com.jd.lib.babel.view.activity.BabelActivity',
+              matchRoot: true,
               actionDelay: 1000,
               actionCd: 1500,
               matches: '[text="做任务解锁刮卡"][clickable=true]',
@@ -63,6 +64,7 @@
             {
               key: 1,
               activityIds: 'com.jd.lib.babel.view.activity.BabelActivity',
+              matchRoot: true,
               actionDelay: 1000,
               actionCd: 1500,
               matches: '[desc="做任务解锁刮卡"][clickable=true]',

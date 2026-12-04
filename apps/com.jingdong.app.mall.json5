@@ -74,6 +74,9 @@
         {
           key: 0,
           activityIds: "com.jd.lib.babel.view.activity.BabelActivity",
+          // 与「立即刮卡」同一页面族: 页面上每秒跳动的倒计时与按钮是兄弟分支,
+          // 事件源永远盖不到按钮, 必须从根节点匹配(详见上面立即刮卡那两条的注释)
+          matchRoot: true,
           actionDelay: 1000,
           actionCd: 1500,
           matches: '[text="做任务解锁刮卡"][clickable=true]',
@@ -83,10 +86,13 @@
         {
           key: 1,
           activityIds: "com.jd.lib.babel.view.activity.BabelActivity",
+          // 同上: 必须 matchRoot, 否则被倒计时事件挡住
+          matchRoot: true,
           actionDelay: 1000,
           actionCd: 1500,
           // 新版页面(16.2.0 实测): Button + desc
           matches: '[desc="做任务解锁刮卡"][clickable=true]',
+          // 本地脱敏回归快照: fixtures/1796180681939.json
         },
       ],
     },
